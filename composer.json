@@ -2,7 +2,7 @@
     "name": "vaersaagod/hetzner-object-storage",
     "description": "Hetzner Object Storage filesystem for Craft CMS",
     "type": "craft-plugin",
-    "version": "1.0.0-beta.1",
+    "version": "1.0.0",
     "license": "mit",
     "support":
     {
