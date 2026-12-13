@@ -157,6 +157,41 @@ class Fs extends FlysystemFs
         return $rootUrl;
     }
 
+    /**
+     * Returns an S3 client for this filesystem's bucket, for S3 operations Flysystem doesn't offer, such as
+     * streamed or ranged reads (`GetObject` with `@http.stream` or a `Range`).
+     *
+     * @return S3Client
+     * @since 1.1.0
+     */
+    public function getClient(): S3Client
+    {
+        return static::client($this->_getConfigArray(), $this->_getCredentials());
+    }
+
+    /**
+     * Returns the bucket's name, with environment variables parsed.
+     *
+     * @return string
+     * @since 1.1.0
+     */
+    public function getBucketName(): string
+    {
+        return (string)App::parseEnv($this->bucket);
+    }
+
+    /**
+     * Returns the object key in the bucket for a path in this filesystem, with the subfolder prepended.
+     *
+     * @param string $path A path in this filesystem, e.g. an asset's `getPath()`
+     * @return string
+     * @since 1.1.0
+     */
+    public function getObjectKey(string $path): string
+    {
+        return $this->_subfolder() . ltrim($path, '/');
+    }
+
     // Protected Methods
     // =========================================================================
 
